@@ -1,0 +1,4 @@
+experiment:
+  seeds: [4]
+  name: "debugging_reptile_normal_equivalent"
+  epsilon: [1.0]

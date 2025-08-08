@@ -1,0 +1,14 @@
+Bootstrap: docker-deamon
+From: diff-maml:latest
+
+%files
+	./config				/differentiable-maml/config
+	./train.py 				/differentiable-maml/train.py
+	./train_contrastive_introspective.py 	/differentiable-maml/train_contrastive_introspective.py
+	./train_contrastive.py			/differentiable-maml/train_contrastive.py
+    	./train_contrastive_rng.py		/differentiable-maml/train_contrastive_rng.py
+	./test.py				/differentiable-maml/test.py
+	./test_contrastive.py   		/differentiable-maml/test_contrastive.py
+	./nmfw					/differentiable-maml/nmfw
+
+

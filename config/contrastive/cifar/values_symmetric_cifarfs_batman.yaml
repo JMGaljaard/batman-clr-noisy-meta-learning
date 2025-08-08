@@ -1,0 +1,25 @@
+experiment:
+  seeds: [42, 244, 234]
+  name: "cifarfs_uncorrelated"
+  epsilon: [0.0, 0.3, 0.6]
+  dataset: "cifarfs"
+  oracle: false
+  loss_fn: "Contrastive"
+  save: true
+  test_interval: 250
+learner:
+  imaml:
+    meta_epochs: 10000
+    manifold_epochs: 12
+    inner_epochs: 12
+  reptile:
+    meta_epochs: 20000
+    inner_epochs: 7
+    test_inner_epochs: 15
+    manifold_epochs: 12
+    ier_manifold_epochs: 11
+  maml:
+    meta_epochs: 20000
+    inner_epochs: 5
+    manifold_epochs: 12
+

@@ -1,0 +1,48 @@
+{
+  "configFile": "config/default.imaml.json",
+  "ranges": {
+    "runtimeConfig": {
+      "seed": [
+        42
+      ]
+    },
+    "learnerConfig": [
+      {
+        "algorithm": "imaml",
+        "firstOrder": true,
+        "regularization": "proximal_decay"
+      }
+    ],
+    "trainingConfig": {
+      "hyperParamConfig": {
+        "innerOptimizer": null,
+        "outerOptimizer": null,
+        "innerLR": null,
+        "outerLR": null,
+        "regularizationCoeff": [2.0],
+        "innerLoopSteps": [5],
+        "metaBatchSize": null,
+        "default_model_avg": {
+          "type": "EWMA",
+          "args": null
+        },
+        "modelAvgConfigs": [
+          {"args":  [0.3] },
+          {"args":  [0.5] },
+          {"args":  [0.8] }
+        ]
+      },
+      "experimentConfig": {
+        "dataset": null,
+        "ways": [
+          20
+        ],
+        "shots": [
+          1
+        ],
+        "testSamples": null,
+        "numberBatches": [3000]
+      }
+    }
+  }
+}

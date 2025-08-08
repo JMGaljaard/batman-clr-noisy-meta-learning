@@ -1,0 +1,61 @@
+[{% for seed in experiment.seeds %}{% for epsilon in experiment.epsilon %}
+{
+  "runtimeConfig": {
+    "seed": {{ seed }},
+    "cuda": true,
+    "download": true
+  },
+  "learnerConfig": {
+    "algorithm": "imaml",
+    "firstOrder": true,
+    "regularization": "proximal_decay",
+    "sharedOptimState": false,
+    "loss": "Contrastive"
+  },
+  "trainingConfig": {
+    "hyperParamConfig": {
+      "innerOptimizer": {
+        "type": "SGD",
+        "args": {
+        }
+      },
+      "outerOptimizer": {
+        "type": "Adam",
+        "args": {
+        }
+      },
+      "innerLR": 0.005,
+      "outerLR": 0.001,
+      "regularizationCoeff": 2.0,
+      "innerLoopSteps": 3,
+      "metaBatchSize": 32
+    },
+    "experimentConfig": {
+      "dataset": "fc100",
+      "ways": 5,
+      "shots": 5,
+      "testSamples": 15,
+      "numberBatches": 1500,
+      "numberWorkers": 1,
+      "testInterval": 50,
+      "innerLoopBatchSize": null,
+      "labelNoise": {
+        "type": "uniform",
+        "noiseSource": "source_level",
+        "config": {
+          "epsilon": {{ epsilon }}
+        }
+      }
+    },
+    "executionConfig": {
+      "saveModel": true,
+      "saveEpochInterval": 50,
+      "saveModelPath": "models/contrastive/{{experiment.dataset}}/imaml_{{ experiment.name}}",
+      "epochSaveStartSuffix": "checkpoint",
+      "epochSaveEndSuffix": "final",
+      "tensorboard": true,
+      "tensorboardDir": "logging/contrastive/{{experiment.dataset}}/imaml_{{ experiment.name }}"
+    }
+  }
+}{{ "," if not loop.last else "" }}{% endfor %}{{ "," if not loop.last else "" }}{% endfor %}
+]

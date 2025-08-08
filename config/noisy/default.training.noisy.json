@@ -1,0 +1,32 @@
+{
+  "runtimeConfig": {
+    "seed": [11, 32, 43]
+  },
+  "trainingConfig": {
+    "hyperParamConfig": {
+      "metaBatchSize": [32]
+    },
+    "experimentConfig": {
+    "dataset": ["omniglot"],
+    "ways": [20],
+    "shots": [2],
+    "testSamples": [15],
+    "numberBatches": [1500],
+    "numberWorkers": [2],
+    "testInterval": [20],
+    "labelNoise": [{
+      "type": "uniform",
+      "epsilon": [0.1, 0.2, 0.4]
+    }]
+  }
+  },
+  "executionConfig": {
+    "saveModel": [true],
+    "saveEpochInterval": [20],
+    "saveModelPath": ["models/noisy-2-training"],
+    "epochSaveStartSuffix": ["checkpoint"],
+    "epochSaveEndSuffix": ["final"],
+    "tensorboard": [true],
+    "tensorboardDir": ["logging/noisy-2-training"]
+  }
+}

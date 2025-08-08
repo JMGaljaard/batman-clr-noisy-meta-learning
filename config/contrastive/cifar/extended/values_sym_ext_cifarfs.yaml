@@ -1,0 +1,14 @@
+experiment:
+  seeds: [42]
+  name: "cifarfs_ext"
+  epsilon: [0.0, 0.3, 0.6]
+  dataset: "cifarfs"
+  oracle: false
+  loss_fn: "Contrastive"
+  save: true
+  test_interval: 5000
+learner:
+  reptile:
+    meta_epochs: 100000
+    inner_epochs: 7
+    test_inner_epochs: 7

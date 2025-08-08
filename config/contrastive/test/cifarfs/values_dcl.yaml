@@ -1,0 +1,6 @@
+experiment:
+  seeds: [42, 244, 234]
+  name: "contrastive_fc100_uncorrelated"
+  epsilon: [0.0, 0.3, 0.6]
+  dataset: "fc100"
+  oracle: false

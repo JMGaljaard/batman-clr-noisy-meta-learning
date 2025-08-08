@@ -1,0 +1,21 @@
+experiment:
+  seeds: [42, 244, 234]
+  name: "mini_baseline_extended_v2"
+  epsilon: [0.0, 0.3, 0.6]
+  dataset: "miniimagenet"
+  oracle: false
+  loss_fn: "CrossEntropy"
+  save: true
+  test_interval: 200
+learner:
+  imaml:
+    meta_epochs: 30000
+    inner_epochs: 12
+  reptile:
+    meta_epochs: 60000
+    inner_epochs: 7
+    test_inner_epochs: 40
+  maml:
+    meta_epochs: 60000
+    inner_epochs: 5
+

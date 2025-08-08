@@ -1,0 +1,65 @@
+[{% for seed in experiment.seeds %}{% for epsilon in experiment.epsilon %}
+{
+  "runtimeConfig": {
+    "seed": {{ seed }},
+    "cuda": true,
+    "download": true
+  },
+  "learnerConfig": {
+    "algorithm": "reptile",
+    "firstOrder": true,
+    "regularization": null,
+    "sharedOptimState": true,
+    "loss": "Contrastive"
+  },
+  "trainingConfig": {
+    "hyperParamConfig": {
+      "innerOptimizer": {
+        "type": "Adam",
+        "args": {
+          "betas": [0.0, 0.999]
+        }
+      },
+      "outerOptimizer": {
+        "type": "SGD",
+        "args": {},
+        "learningRateScheduler": {
+          "type": "linear",
+          "arguments": {}
+        }
+      },
+      "innerLR": 0.001,
+      "outerLR": 1.0,
+      "regularizationCoeff": 0.0,
+      "innerLoopSteps": 3,
+      "metaBatchSize": 32
+    },
+    "experimentConfig": {
+      "dataset": "fc100",
+      "ways": 5,
+      "shots": 5,
+      "testSamples": 15,
+      "numberBatches": 1500,
+      "numberWorkers": 2,
+      "testInterval": 50,
+      "innerLoopBatchSize": null,
+      "labelNoise": {
+        "type": "uniform",
+        "noiseSource": "source_level",
+        "config": {
+          "epsilon": {{ epsilon }}
+        }
+      }
+    },
+    "executionConfig": {
+      "saveModel": true,
+      "saveEpochInterval": 50,
+      "saveModelPath": "models/debug/contrastive/reptile_{{ experiment.name}}",
+      "epochSaveStartSuffix": "checkpoint",
+      "epochSaveEndSuffix": "final",
+      "tensorboard": true,
+      "tensorboardDir": "logging/debug/contrastive/reptile_{{ experiment.name }}"
+    }
+  }
+}{{ "," if not loop.last else "" }}{% endfor %}{{ "," if not loop.last else "" }}{% endfor %}
+]

@@ -1,0 +1,21 @@
+experiment:
+  seeds: [42, 244, 234]
+  name: "omniglot_baseline"
+  epsilon: [0.0, 0.3, 0.6]
+  dataset: "omniglot"
+  oracle: false
+  loss_fn: "CrossEntropy"
+  save: true
+  test_interval: 200
+learner:
+  imaml:
+    meta_epochs: 15000
+    inner_epochs: 16
+  reptile:
+    meta_epochs: 60000
+    inner_epochs: 5
+    test_inner_epochs: 40
+  maml:
+    meta_epochs: 60000
+    inner_epochs: 3
+    test_epochs: 6

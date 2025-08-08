@@ -1,0 +1,55 @@
+{
+  "runtimeConfig": {
+    "seed": 42,
+    "cuda": true,
+    "download": true
+  },
+  "learnerConfig": {
+    "algorithm": "reptile",
+    "firstOrder": true,
+    "regularization": null,
+    "sharedOptimState": true
+  },
+  "trainingConfig": {
+    "hyperParamConfig": {
+      "innerOptimizer": {
+        "type": "Adam",
+        "args": {
+          "betas": [0.0, 0.999]
+        }
+      },
+      "outerOptimizer": {
+        "type": "SGD",
+        "args": {},
+        "learningRateScheduler": {
+          "type": "linear",
+          "arguments": {}
+        }
+      },
+      "innerLR": 0.001,
+      "outerLR": 1.0,
+      "regularizationCoeff": 0.0,
+      "innerLoopSteps": 7,
+      "metaBatchSize": 16
+    },
+    "experimentConfig": {
+      "dataset": "omniglot",
+      "ways": 5,
+      "shots": 5,
+      "testSamples": 15,
+      "numberBatches": 1500,
+      "numberWorkers": 1,
+      "testInterval": 5,
+      "innerLoopBatchSize": 25
+    },
+    "executionConfig": {
+      "saveModel": false,
+      "saveEpochInterval": 20,
+      "saveModelPath": "models/experiment/eigen",
+      "epochSaveStartSuffix": "checkpoint",
+      "epochSaveEndSuffix": "final",
+      "tensorboard": true,
+      "tensorboardDir": "logging/experiment/eigen"
+    }
+  }
+}

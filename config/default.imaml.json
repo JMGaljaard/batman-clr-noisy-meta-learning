@@ -1,0 +1,49 @@
+{
+  "runtimeConfig": {
+    "seed": 42,
+    "cuda": true,
+    "download": true
+  },
+  "learnerConfig": {
+    "algorithm": "imaml",
+    "first_order": true,
+    "regularization": "proximal_decay"
+  },
+  "trainingConfig": {
+    "hyperParamConfig": {
+      "innerOptimizer": {
+        "type": "SGD",
+        "args": {
+        }
+      },
+      "outerOptimizer": {
+        "type": "Adam",
+        "args": {
+        }
+      },
+      "innerLR": 0.1,
+      "outerLR": 0.001,
+      "regularizationCoeff": 2.0,
+      "innerLoopSteps": 5,
+      "metaBatchSize": 32
+    },
+    "experimentConfig": {
+      "dataset": "omniglot",
+      "ways": 5,
+      "shots": 1,
+      "testSamples": 15,
+      "numberBatches": 3000,
+      "numberWorkers": 1,
+      "testInterval": 5
+    },
+    "executionConfig": {
+      "saveModel": false,
+      "saveEpochInterval": 20,
+      "saveModelPath": "models/noisy-2-training",
+      "epochSaveStartSuffix": "checkpoint",
+      "epochSaveEndSuffix": "final",
+      "tensorboard": true,
+      "tensorboardDir": "logging/noisy-2-training"
+    }
+  }
+}

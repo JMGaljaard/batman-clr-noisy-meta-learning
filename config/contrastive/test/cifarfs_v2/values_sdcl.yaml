@@ -1,0 +1,7 @@
+experiment:
+  seeds: [42]
+  name: "contrastive_fc100_supervised"
+  epsilon: [0.0]
+  dataset: "fc100"
+  oracle: none
+  loss: "SupervisedContrastive"

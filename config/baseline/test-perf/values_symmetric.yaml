@@ -1,0 +1,21 @@
+experiment:
+  seeds: [42]
+  name: "test_batched_v2_cifar"
+  epsilon: [0.0, 0.6]
+  dataset: "cifarfs"
+  oracle: false
+  loss_fn: "Contrastive"
+  meta_epochs: 20000
+  save: false
+  test_interval: 1000
+learner:
+  imaml:
+    meta_epochs: 50000
+    inner_epochs: 12
+  reptile:
+    meta_epochs: 20000
+    inner_epochs: 7
+    test_inner_epochs: 12
+  maml:
+    meta_epochs: 100000
+    inner_epochs: 5

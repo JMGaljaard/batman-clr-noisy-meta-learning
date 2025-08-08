@@ -1,0 +1,14 @@
+{
+  "configFile": "config/default.reptile.json",
+  "ranges": {
+    "runtimeConfig": null,
+    "learnerConfig": null,
+    "trainingConfig": {
+      "hyperParamConfig": {
+        "innerLR": [0.005],
+        "outerLR": [1.0],
+        "innerLoopSteps": [5]
+      }
+    }
+  }
+}

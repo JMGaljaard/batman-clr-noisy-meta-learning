@@ -1,0 +1,24 @@
+experiment:
+  seeds: [42, 244, 234]
+  name: "mini_uncorrelated"
+  epsilon: [0.0, 0.3, 0.6]
+  dataset: "miniimagenet"
+  oracle: false
+  loss_fn: "Contrastive"
+  save: true
+  test_interval: 250
+learner:
+  imaml:
+    meta_epochs: 15000
+    manifold_epochs: 12
+    inner_epochs: 12
+  reptile:
+    meta_epochs: 30000
+    inner_epochs: 7
+    test_inner_epochs: 7
+    manifold_epochs: 11
+  maml:
+    meta_epochs: 30000
+    inner_epochs: 5
+    manifold_epochs: 5
+

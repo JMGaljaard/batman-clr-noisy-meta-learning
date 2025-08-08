@@ -1,0 +1,19 @@
+{
+  "configFile": "config/default.lazy.json",
+  "ranges": {
+    "learnerConfig": null,
+    "trainingConfig": {
+        "hyperParamConfig": {
+          "innerLoopSteps": [5],
+          "default_model_avg": {
+            "type": "EWMA",
+            "args": null
+          },
+          "modelAvgConfigs": [
+            {"args":  [0.8] },
+            {"args":  [0.9] }
+          ]
+      }
+    }
+  }
+}

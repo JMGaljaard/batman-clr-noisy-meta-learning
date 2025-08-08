@@ -1,0 +1,12 @@
+{
+  "configFile": "config/default.imaml.json",
+  "ranges": {
+    "runtimeConfig": null,
+    "learnerConfig": null,
+    "trainingConfig": {
+      "hyperParamConfig": {
+        "innerLoopSteps": [5]
+      }
+    }
+  }
+}

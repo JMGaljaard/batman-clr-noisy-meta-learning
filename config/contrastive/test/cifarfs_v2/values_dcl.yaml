@@ -1,0 +1,7 @@
+experiment:
+  seeds: [42, 244, 234]
+  name: "contrastive_fc100_uncorrelated"
+  epsilon: [1.0]
+  dataset: "fc100"
+  oracle: false
+  loss: "SimCLR"

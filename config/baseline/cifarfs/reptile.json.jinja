@@ -1,0 +1,68 @@
+[{% for seed in experiment.seeds %}{% for epsilon in experiment.epsilon %}
+{
+  "version": "v0.1.4",
+  "runtimeConfig": {
+    "seed": {{ seed }},
+    "cuda": true,
+    "download": true
+  },
+  "learnerConfig": {
+    "algorithm": "reptile",
+    "firstOrder": true,
+    "regularization": null,
+    "sharedOptimState": true,
+    "loss": "{{ experiment.loss_fn }}"
+  },
+  "trainingConfig": {
+    "oracle": {{ experiment.oracle | lower }},
+    "hyperParamConfig": {
+      "innerOptimizer": {
+        "type": "Adam",
+        "args": {
+          "betas": [0.0, 0.999]
+        }
+      },
+      "outerOptimizer": {
+        "type": "SGD",
+        "args": {},
+        "learningRateScheduler": {
+          "type": "linear",
+          "arguments": {}
+        }
+      },
+      "innerLR": 0.001,
+      "outerLR": 1.0,
+      "regularizationCoeff": 0.0,
+      "innerLoopSteps": {{ learner.reptile.inner_epochs }},
+      "metaBatchSize": 5
+    },
+    "experimentConfig": {
+      "dataset": "{{ experiment.dataset }}",
+      "ways": 3,
+      "shots": 15,
+      "testShots": 3,
+      "testSamples": 15,
+      "numberBatches": {{ learner.reptile.meta_epochs }},
+      "numberWorkers": 1,
+      "testInterval": {{ experiment.test_interval }},
+      "innerLoopBatchSize": 15,
+      "labelNoise": {
+        "type": "uniform",
+        "noiseSource": "source_level",
+        "config": {
+          "epsilon": {{ epsilon }}
+        }
+      }
+    },
+    "executionConfig": {
+      "saveModel": {{ experiment.save | lower }},
+      "saveEpochInterval": 1000,
+      "saveModelPath": "models/baseline/{{experiment.dataset}}/reptile_{{ experiment.name}}",
+      "epochSaveStartSuffix": "checkpoint",
+      "epochSaveEndSuffix": "final",
+      "tensorboard": {{ experiment.save | lower }},
+      "tensorboardDir": "logging/baseline/{{experiment.dataset}}/reptile_{{ experiment.name }}"
+    }
+  }
+}{{ "," if not loop.last else "" }}{% endfor %}{{ "," if not loop.last else "" }}{% endfor %}
+]

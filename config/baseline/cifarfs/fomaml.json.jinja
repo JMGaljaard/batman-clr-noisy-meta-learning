@@ -1,0 +1,66 @@
+[{% for seed in experiment.seeds %}{% for epsilon in experiment.epsilon %}
+{
+  "version": "v0.1.4",
+  "runtimeConfig": {
+    "seed": {{ seed }},
+    "cuda": true,
+    "download": true
+  },
+  "learnerConfig": {
+    "algorithm": "fomaml",
+    "firstOrder": true,
+    "zeroingConfig": {
+        "period": 1
+    },
+    "regularization": null,
+    "sharedOptimState": false,
+    "loss": "{{ experiment.loss_fn }}"
+  },
+  "trainingConfig": {
+    "oracle": {{ experiment.oracle | lower }},
+    "hyperParamConfig": {
+      "innerOptimizer": {
+        "type": "SGD",
+        "args": {}
+      },
+      "outerOptimizer": {
+        "type": "Adam",
+        "args": {
+          "betas": [0.9, 0.999]
+        }
+      },
+      "innerLR": 0.01,
+      "outerLR": 0.001,
+      "regularizationCoeff": 0.0,
+      "innerLoopSteps": {{ learner.maml.inner_epochs }},
+      "metaBatchSize": 5
+    },
+    "experimentConfig": {
+      "dataset": "{{ experiment.dataset }}",
+      "ways": 3,
+      "shots": 3,
+      "testSamples": 15,
+      "numberBatches": {{ learner.maml.meta_epochs }},
+      "numberWorkers": 1,
+      "testInterval": {{ experiment.test_interval }},
+      "innerLoopBatchSize": null,
+      "labelNoise": {
+        "type": "uniform",
+        "noiseSource": "source_level",
+        "config": {
+          "epsilon": {{ epsilon }}
+        }
+      }
+    },
+    "executionConfig": {
+      "saveModel": {{ experiment.save | lower }},
+      "saveEpochInterval": 1000,
+      "saveModelPath": "models/baseline/{{experiment.dataset}}/fomaml_zo_{{ experiment.name}}",
+      "epochSaveStartSuffix": "checkpoint",
+      "epochSaveEndSuffix": "final",
+      "tensorboard": {{ experiment.save | lower }},
+      "tensorboardDir": "logging/baseline/{{experiment.dataset}}/fomaml_zo_{{ experiment.name }}"
+    }
+  }
+}{{ "," if not loop.last else "" }}{% endfor %}{{ "," if not loop.last else "" }}{% endfor %}
+]

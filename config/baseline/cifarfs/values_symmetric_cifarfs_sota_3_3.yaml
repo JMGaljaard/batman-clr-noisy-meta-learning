@@ -1,0 +1,21 @@
+experiment:
+  seeds: [42, 244, 234]
+  name: "cifarfs_3_3_baseline_extended"
+  epsilon: [0.3]
+  dataset: "cifarfs"
+  oracle: false
+  loss_fn: "CrossEntropy"
+  save: true
+  test_interval: 500
+learner:
+  imaml:
+    meta_epochs: 50000
+    inner_epochs: 12
+  reptile:
+    meta_epochs: 60000
+    inner_epochs: 7
+    test_inner_epochs: 40
+  maml:
+    meta_epochs: 60000
+    inner_epochs: 5
+

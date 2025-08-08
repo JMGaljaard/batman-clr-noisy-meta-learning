@@ -1,0 +1,26 @@
+experiment:
+  seeds: [42, 244, 234]
+  name: "cifarfs_uncorrelated"
+  epsilon: [0.3]
+  dataset: "cifarfs"
+  oracle: false
+  loss_fn: "Contrastive"
+  save: true
+  test_interval: 250
+  strategy: "batmanifold"
+  subtype: 'manifold'
+learner:
+  imaml:
+    meta_epochs: 10000
+    inner_epochs: 12
+  reptile:
+    meta_epochs: 20000
+    inner_epochs: 7
+    test_inner_epochs: 15
+    manifold_epochs: 12
+    ier_manifold_epochs: 11
+    inner_batch: 5
+  maml:
+    meta_epochs: 20000
+    inner_epochs: 5
+    manifold_epochs: 5

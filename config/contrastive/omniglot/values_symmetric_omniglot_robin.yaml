@@ -1,0 +1,28 @@
+experiment:
+  seeds: [42, 244, 234]
+  name: "omniglot_uncorrelated_robin"
+  epsilon: [0.0, 0.3, 0.6]
+  dataset: "omniglot"
+  oracle: false
+  loss_fn: "Contrastive"
+  save: true
+  test_interval: 250
+  strategy: 'robinmanifold'
+  subtype: 'robin'
+learner:
+  imaml:
+    meta_epochs: 5000
+    manifold_epochs: 12
+    inner_epochs: 12
+  reptile:
+    meta_epochs: 10000
+    inner_epochs: 7
+    test_inner_epochs: 7
+    manifold_epochs: 7
+    ier_manifold_epochs: 7
+    inner_batch: 15
+  maml:
+    meta_epochs: 10000
+    inner_epochs: 5
+    manifold_epochs: 5
+

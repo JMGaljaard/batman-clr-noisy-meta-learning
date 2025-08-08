@@ -1,0 +1,8 @@
+experiment:
+  seeds: [42, 244, 234]
+  name: "fc100_baseline"
+  epsilon: [0.0, 0.3, 0.6]
+  dataset: "fc100"
+  oracle: false
+  loss_fn: "CrossEntropy"
+  save: true

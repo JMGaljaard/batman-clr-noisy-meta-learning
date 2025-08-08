@@ -1,0 +1,71 @@
+[{% for seed in experiment.seeds %}{% for epsilon in experiment.epsilon %}
+{
+  "version": "v0.1.3",
+  "runtimeConfig": {
+    "seed": {{ seed }},
+    "cuda": true,
+    "download": true
+  },
+  "learnerConfig": {
+    "algorithm": "imaml",
+    "firstOrder": true,
+    "regularization": "proximal_decay",
+    "sharedOptimState": false,
+    "loss": "{{ experiment.loss_fn }}"
+  },
+  "trainingConfig": {
+    "oracle": {{ experiment.oracle | lower }},
+    "hyperParamConfig": {
+      "innerOptimizer": {
+        "type": "SGD",
+        "args": {}
+      },
+      "outerOptimizer": {
+        "type": "Adam",
+        "args": {
+          "betas": [0.9, 0.999]
+        },
+        "learningRateScheduler": {
+          "type": "linear",
+          "arguments": {}
+        }
+      },
+      "innerLR": 0.001,
+      "outerLR": 0.001,
+      "regularizationCoeff": 0.5,
+      "innerLoopSteps": {{ learner.imaml.inner_epochs }},
+      "metaBatchSize": 5,
+      "contrastiveViews": 5,
+      "innerSamplingConfig": {
+        "strategy": "batmanifold"
+      }
+    },
+    "experimentConfig": {
+      "dataset": "{{ experiment.dataset }}",
+      "ways": 5,
+      "shots": 5,
+      "testSamples": 15,
+      "numberBatches": {{ learner.imaml.meta_epochs }},
+      "numberWorkers": 1,
+      "testInterval": {{ experiment.test_interval }},
+      "innerLoopBatchSize": null,
+      "labelNoise": {
+        "type": "uniform",
+        "noiseSource": "source_level",
+        "config": {
+          "epsilon": {{ epsilon }}
+        }
+      }
+    },
+    "executionConfig": {
+      "saveModel": {{ experiment.save | lower }},
+      "saveEpochInterval": 1000,
+      "saveModelPath": "models/contrastive_v2/{{experiment.dataset}}/imaml_{{ experiment.name}}",
+      "epochSaveStartSuffix": "checkpoint",
+      "epochSaveEndSuffix": "final",
+      "tensorboard": {{ experiment.save | lower }},
+      "tensorboardDir": "logging/contrastive_v2/{{experiment.dataset}}/imaml_{{ experiment.name }}"
+    }
+  }
+}{{ "," if not loop.last else "" }}{% endfor %}{{ "," if not loop.last else "" }}{% endfor %}
+]
